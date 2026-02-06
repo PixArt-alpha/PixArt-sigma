@@ -18,7 +18,7 @@ def get_root_logger(log_file=None, log_level=logging.INFO, name='PixArt'):
         :obj:`logging.Logger`: The obtained logger
     """
     if log_file is None:
-        log_file = '/dev/null'
+        log_file = os.devnull
     logger = get_logger(name=name, log_file=log_file, log_level=log_level)
     return logger
 
