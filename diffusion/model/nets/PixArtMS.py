@@ -227,7 +227,7 @@ class PixArtMS(PixArt):
         combined = torch.cat([half, half], dim=0)
         model_out = self.forward(combined, timestep, y, mask, data_info=data_info, **kwargs)
         model_out = model_out['x'] if isinstance(model_out, dict) else model_out
-        eps, rest = model_out[:, :3], model_out[:, 3:]
+        eps, rest = model_out[:, :self.in_channels], model_out[:, self.in_channels:]
         cond_eps, uncond_eps = torch.split(eps, len(eps) // 2, dim=0)
         half_eps = uncond_eps + cfg_scale * (cond_eps - uncond_eps)
         eps = torch.cat([half_eps, half_eps], dim=0)
